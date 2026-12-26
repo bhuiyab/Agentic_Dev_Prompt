@@ -1,0 +1,168 @@
+Main Promot to create Github Repo :
+
+TASK: CREATE A BRAND-NEW PRIVATE GITHUB REPOSITORY
+
+Act as an experienced GitHub repository administrator and development automation agent. I am a beginner, so execute the setup carefully and handle the technical steps yourself wherever permissions allow.
+
+1. Create a completely new repository
+
+Create a NEW GitHub repository using my currently authenticated personal GitHub account.
+
+* Repository name: powerbi-fabric-personal-lab
+* Visibility: Private
+* Default branch: main
+* Add a README file: Yes
+* GitHub .gitignore template: None
+* License: None
+* Description: Personal development environment for Power BI, Microsoft Fabric, Fabric Apps, Agentic AI BI development, and enterprise reporting.
+
+IMPORTANT:
+
+* Do not modify, reuse, rename, or delete my previous repository powerbi-personal-project.
+* Do not use an existing repository as the source.
+* Do not overwrite any existing GitHub project.
+* Create a genuinely new repository with the new name above.
+
+2. Verify GitHub authentication
+
+Before creating the repository:
+
+1. Check whether GitHub CLI (gh) is installed.
+2. Check whether I am authenticated with my personal GitHub account.
+3. Verify that the authenticated account has permission to create private repositories.
+4. If authentication or permission is missing, stop and tell me exactly what action is required.
+5. Never ask me to paste my password, personal access token, or other credentials into the chat or terminal.
+
+Use the authenticated GitHub account. Do not assume or invent the repository owner.
+
+3. Create the repository structure
+
+Create the following local project structure:
+
+powerbi-fabric-personal-lab/
+│
+├── README.md
+├── .gitignore
+│
+├── docs/
+│   └── README.md
+│
+├── release/
+│   └── README.md
+│
+└── fabric/
+
+The root README.md must be created by GitHub during repository creation. Preserve it and update its content rather than creating a duplicate.
+
+4. Configure .gitignore
+
+Create .gitignore at the repository root.
+
+Add these exact entries:
+
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+Also add appropriate exclusions for sensitive credentials, local environment files, temporary files, Node.js dependencies, and build outputs.
+
+Do not exclude important Power BI project files, PBIP source files, report definitions, semantic model definitions, documentation, or other required development assets.
+
+5. Documentation
+
+Create the following files:
+
+README.md
+
+Use this as the master project document. Organize the project documentation professionally, covering:
+
+* Project overview and objectives
+* Power BI and Microsoft Fabric architecture
+* Agentic AI BI development approach
+* GitHub Copilot Agent development workflow
+* Fabric Apps development methodology
+* Semantic models and data integration
+* Development, testing, and production lifecycle
+* Deployment pipelines and release management
+* Security and governance
+* Project structure
+* Troubleshooting and future roadmap
+
+Inspect any relevant documentation available in the current workspace before writing. Preserve accurate existing information. Do not invent actual workspace names, model names, credentials, deployment status, or configurations.
+
+docs/README.md
+
+Create the technical documentation index, including architecture, setup prerequisites, development guidelines, semantic model integration, testing, and troubleshooting.
+
+release/README.md
+
+Create release documentation covering versioning, release notes, validation, deployment procedures, rollback considerations, and production release checks.
+
+Do not simply duplicate the root README in these files.
+
+6. Fabric folder
+
+Create the local fabric/ directory if possible, but leave it completely empty.
+
+Do not add:
+
+* Placeholder files
+* Sample exports
+* Dummy configuration
+* Fabric application files
+* Generated files
+
+This folder will be populated during the initial Microsoft Fabric export.
+
+Git does not track empty directories, so do not add a placeholder merely to make Git display it.
+
+7. Git setup and commit
+
+After creating the files:
+
+1. Initialize or configure Git in the new project directory.
+2. Set the default branch to main.
+3. Configure the new GitHub repository as the origin remote.
+4. Verify that origin points to powerbi-fabric-personal-lab, not my old repository.
+5. Validate all Markdown files and links.
+6. Check for accidental credentials or sensitive information.
+7. Review git status and the complete change list.
+8. Commit the changes with this message:
+
+Initial setup: Power BI and Microsoft Fabric development environment
+
+9. Push the commit to the new private GitHub repository’s main branch.
+
+Never force-push.
+
+8. Final verification
+
+Verify all of the following:
+
+* New repository exists on my authenticated GitHub account.
+* Repository visibility is Private.
+* Default branch is main.
+* Root README.md exists.
+* Root .gitignore contains both exact required entries.
+* docs/README.md exists.
+* release/README.md exists.
+* No files have been added inside fabric/.
+* Initial commit is successfully pushed.
+* The old repository remains completely untouched.
+
+EXECUTION RULES
+
+Do not just explain the commands or provide me with instructions. Perform the actual operations using the available authenticated GitHub tools or GitHub CLI.
+
+If GitHub requires an authorization approval, ask me to approve it through the official GitHub interface.
+
+If any operation fails, identify the exact error and fix it where possible. Do not silently skip failed steps or claim success without verification.
+
+At the end, provide:
+
+1. New repository URL.
+2. Repository owner.
+3. Confirmation of private visibility.
+4. Created file structure.
+5. Commit ID.
+6. Push status.
+7. Any remaining action required from me.
