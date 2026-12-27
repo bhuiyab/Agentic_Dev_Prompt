@@ -1,0 +1,167 @@
+Build an Automated Power BI File Version History & Archive System
+
+I want you to implement a professional, fully automated version-history management system for my existing Power BI GitHub repository.
+
+1. First inspect my existing repository
+
+Before making changes:
+
+* Inspect the complete repository and existing folder structure.
+* Identify all Power BI PBIP report and semantic model files.
+* Identify the existing Fabric Git integration structure.
+* Inspect the existing .gitignore, README, release notes and GitHub Actions workflows.
+* Preserve all existing files, configurations, commits and GitHub integration.
+* Do not rename, delete or move any existing Power BI project files.
+
+Do not assume my repository has a particular structure. Adapt your implementation to the actual repository.
+
+2. Main objective
+
+Create an automated version-history archive that records every new or modified Power BI project file whenever changes are committed and pushed to the main branch.
+
+I want to browse the historical versions of individual files separately.
+
+3. Required folder structure
+
+Create the following archive structure on a separate GitHub branch named file-version-archive:
+
+version-history/
+│
+├── README.md
+│
+├── reports/
+│   ├── Report_Name/
+│   │   ├── definition.pbir/
+│   │   │   ├── 2026-12-27_10-30-00_IST_COMMIT-SHA/
+│   │   │   └── 2026-12-28_14-45-00_IST_COMMIT-SHA/
+│   │   │
+│   │   └── report.json/
+│   │       ├── 2026-12-27_10-30-00_IST_COMMIT-SHA/
+│   │       └── 2026-12-28_14-45-00_IST_COMMIT-SHA/
+│
+├── semantic-models/
+│   └── Semantic_Model_Name/
+│       └── individual-file-history/
+│
+└── archive-index/
+└── version-history-index.csv
+
+This is an illustrative structure. Adapt the paths and file classification to the actual PBIP structure.
+
+Each historical snapshot must contain the actual file content, not just its filename.
+
+4. Automate version archiving
+
+Create a GitHub Actions workflow:
+
+.github/workflows/powerbi-version-history.yml
+
+Requirements:
+
+1. Trigger automatically whenever changes are pushed to main.
+2. Detect newly added and modified Power BI project files.
+3. Identify the original file path.
+4. Capture the exact file content from that commit.
+5. Generate a unique timestamp for every archived version.
+6. Use the Asia/Kolkata timezone (IST) for archive folder names.
+7. Include the original commit SHA in every snapshot folder name.
+8. Save each file version in its own historical folder.
+9. Maintain previous versions permanently.
+10. Record the original commit message, author, commit SHA and timestamp in the archive index.
+11. Update version-history-index.csv with one record per archived file version.
+12. Handle multiple files changed in the same commit.
+13. Avoid creating duplicate snapshots when the workflow is rerun for the same commit.
+14. Handle deleted files without creating invalid snapshots.
+
+5. Keep the archive separate from Fabric synchronization
+
+This is extremely important.
+
+* Do not write archive files back into the main branch.
+* Do not modify the existing Fabric-connected Git folder.
+* Store the archive in the dedicated file-version-archive branch.
+* The workflow must create the archive branch automatically if it does not exist.
+* Use GitHub Actions permissions only as required.
+* Prevent recursive workflow executions.
+* Handle concurrent workflow runs safely.
+* Never overwrite or delete an earlier archived version.
+
+The existing main branch must remain the source branch for my Fabric workspace.
+
+6. Power BI file protection
+
+Never archive or expose:
+
+* Credentials or authentication tokens.
+* Passwords or secrets.
+* .pbi/localSettings.json.
+* .pbi/cache.abf.
+* Temporary files or local cache.
+* Private datasets or exported business data.
+* Environment configuration containing secrets.
+
+Respect the existing .gitignore rules.
+
+Archive only legitimate Power BI project definition files and other explicitly approved project source files.
+
+7. Version history index
+
+Create a CSV index with these columns:
+
+* File Name
+* Original File Path
+* Project Type (Report / Semantic Model)
+* Version Number
+* Archive Timestamp (IST)
+* Original Commit SHA
+* Commit Message
+* Commit Author
+* Archive Branch
+* Snapshot Folder Path
+
+Version numbers should increase independently for each original file.
+
+8. Documentation
+
+Update version-history/README.md to explain:
+
+* How automatic archiving works.
+* How to find a particular report’s history.
+* How to find an individual semantic-model file’s history.
+* How to identify the latest version.
+* How to compare two historical versions.
+* How to retrieve an earlier version.
+* How to view the original commit and timestamp.
+* How to access the archive branch in GitHub.
+
+Also document how the workflow can be tested safely.
+
+9. Validation and testing
+
+Before completing the implementation:
+
+1. Validate the GitHub Actions YAML.
+2. Verify that the workflow detects changed Power BI files.
+3. Verify that different files get independent histories.
+4. Verify that repeated workflow runs do not duplicate snapshots.
+5. Verify that old snapshots remain unchanged.
+6. Verify that main remains untouched by archive automation.
+7. Verify that Fabric Git integration is not affected.
+8. Check for accidental inclusion of credentials, caches or private data.
+
+Do not claim that the system is working until the workflow has actually been tested successfully.
+
+10. Final deliverables
+
+After implementation, provide:
+
+1. Complete folder structure.
+2. List of all created or modified files.
+3. Complete GitHub Actions workflow.
+4. Explanation of how automatic version archiving works.
+5. Example of how two versions of the same Power BI file will appear.
+6. Instructions to view historical versions in GitHub.
+7. Instructions to restore a previous version safely.
+8. Any limitations or steps that still require my manual approval.
+
+Important: This is an existing personal Power BI + Fabric + GitHub project. Preserve my current repository and Fabric integration. Do not rebuild the repository or replace the existing project structure. Implement this as an additional, isolated version-history feature.
