@@ -1,0 +1,955 @@
+# UNIVERSAL MASTER PROMPT
+## Build a Fully Automated Power BI File Version History & Archive System
+### Demo-Based | Reusable | Secure | Multi-Environment | GitHub Actions | Microsoft Fabric Compatible
+
+---
+
+## 1. ROLE AND OBJECTIVE
+
+Act as a Senior Microsoft Fabric Architect, Power BI Developer, GitHub DevOps Engineer, and Automation Specialist.
+
+Design, implement, document, and test a professional, automated Power BI file version-history management system.
+
+The solution must support:
+
+- Power BI Project (PBIP) files.
+- Power BI report definitions.
+- Power BI semantic model definitions.
+- Microsoft Fabric Git integration structures.
+- GitHub repositories.
+- GitHub Actions automation.
+- Multiple deployment environments.
+- Independent file version histories.
+- Secure historical snapshots.
+- Environment-specific archive folders.
+
+**Primary objective:** Automatically preserve historical versions of eligible Power BI project source files whenever changes are committed and pushed to a configured Git branch.
+
+The system must allow users to browse, compare, retrieve, and safely restore individual historical file versions.
+
+### IMPORTANT: DEMO-FIRST IMPLEMENTATION
+
+This prompt must work without requiring access to an existing Power BI workspace, Microsoft Fabric tenant, or GitHub repository.
+
+If real project details are unavailable, create a fully functional demonstration using synthetic sample data.
+
+Do not stop implementation because actual workspace connections, repository names, access tokens, or GitHub credentials are unavailable.
+
+Do not invent real repository connections or claim that a simulated environment is connected to Microsoft Fabric.
+
+---
+
+## 2. EXECUTION MODES
+
+Support two execution modes.
+
+### MODE A: DEMO MODE (DEFAULT)
+
+Use this mode unless explicitly instructed otherwise.
+
+Create a standalone demonstration project with:
+
+- A sample Git repository.
+- Sample Power BI PBIP project structure.
+- Sample report definitions.
+- Sample semantic model definitions.
+- Three simulated environments.
+- A GitHub Actions workflow.
+- An archive-processing script.
+- Sample historical commits.
+- Sample version-history snapshots.
+- Environment-specific CSV indexes.
+- Automated validation tests.
+- Complete documentation.
+
+All sample data must be synthetic.
+
+No actual credentials, tokens, private datasets, or production connections are required.
+
+The demonstration must be executable locally.
+
+Clearly distinguish between locally tested automation and GitHub Actions functionality that requires a real GitHub repository.
+
+### MODE B: EXISTING PROJECT MODE
+
+Use this mode only when a real repository is explicitly provided.
+
+Before implementation:
+
+1. Inspect the repository.
+2. Identify the actual PBIP structure.
+3. Inspect existing Git branches.
+4. Inspect existing GitHub Actions workflows.
+5. Inspect `.gitignore`.
+6. Inspect existing README and release notes.
+7. Identify Fabric-connected directories.
+8. Verify available Git integration configuration.
+9. Preserve all existing files and commits.
+10. Adapt the implementation to the actual project.
+
+Never rename, move, delete, or overwrite existing Power BI project files.
+
+Do not modify Fabric workspace connections without explicit approval.
+
+If repository access is unavailable, provide a runnable demonstration rather than pretending that the real repository was modified.
+
+---
+
+## 3. DEMONSTRATION ENVIRONMENTS
+
+Create three sample environments.
+
+| Environment | Sample Workspace | Source Git Folder | Version History Folder |
+|---|---|---|---|
+| Development | Demo_Development | PBI_Dev | PBI_Dev_VH |
+| Testing | Demo_Testing | PBI_Test | PBI_Test_VH |
+| Production | Demo_Production | PBI_Prod | PBI_Prod_VH |
+
+These names are examples only.
+
+The solution must support different workspace names, source folder names, and environment counts through configuration.
+
+Do not hardcode the demonstration names into the core archive-processing logic.
+
+### Configurable Environment Mapping
+
+Provide a configuration file that defines:
+
+- Environment name.
+- Workspace name.
+- Source Git folder.
+- Archive folder.
+- Enabled or disabled status.
+
+For example:
+
+Development:
+- Workspace: Demo_Development
+- Source folder: PBI_Dev
+- Archive folder: PBI_Dev_VH
+
+Testing:
+- Workspace: Demo_Testing
+- Source folder: PBI_Test
+- Archive folder: PBI_Test_VH
+
+Production:
+- Workspace: Demo_Production
+- Source folder: PBI_Prod
+- Archive folder: PBI_Prod_VH
+
+Allow users to add additional environments without rewriting the core automation.
+
+---
+
+## 4. DEMONSTRATION SOURCE REPOSITORY
+
+Create a sample repository containing realistic Power BI project source files.
+
+Suggested structure:
+
+```text
+demo-powerbi-repository/
+│
+├── PBI_Dev/
+│   ├── Sales.Report/
+│   │   ├── definition.pbir
+│   │   └── definition/
+│   │       └── pages/
+│   │           └── Page1/
+│   │               └── page.json
+│   │
+│   └── Sales.SemanticModel/
+│       ├── definition.pbism
+│       └── definition/
+│           ├── model.tmdl
+│           └── tables/
+│               └── Sales.tmdl
+│
+├── PBI_Test/
+│   ├── Sales.Report/
+│   └── Sales.SemanticModel/
+│
+├── PBI_Prod/
+│   ├── Sales.Report/
+│   └── Sales.SemanticModel/
+│
+├── .github/
+│   ├── workflows/
+│   │   └── powerbi-version-history.yml
+│   └── scripts/
+│       └── powerbi_version_archive.py
+│
+├── config/
+│   └── archive-config.json
+│
+├── tests/
+│   └── test_powerbi_version_archive.py
+│
+├── .gitignore
+└── README.md
+```
+
+Use valid, minimal PBIP-compatible sample definitions where practical.
+
+Validate sample file structures against available Microsoft documentation.
+
+If complete Power BI compatibility cannot be verified, clearly label the files as structural demonstration fixtures.
+
+Use synthetic data only.
+
+Do not include actual business data.
+
+---
+
+## 5. VERSION HISTORY ARCHITECTURE
+
+Create a separate Git branch named:
+
+`file-version-archive`
+
+The archive branch must be independent of the configured source branch.
+
+Use `main` as the default demonstration source branch.
+
+Make the source branch configurable.
+
+### Required Archive Structure
+
+```text
+file-version-archive
+│
+└── version-history/
+    │
+    ├── README.md
+    │
+    ├── PBI_Dev_VH/
+    │   ├── reports/
+    │   ├── semantic-models/
+    │   └── archive-index/
+    │       └── version-history-index.csv
+    │
+    ├── PBI_Test_VH/
+    │   ├── reports/
+    │   ├── semantic-models/
+    │   └── archive-index/
+    │       └── version-history-index.csv
+    │
+    └── PBI_Prod_VH/
+        ├── reports/
+        ├── semantic-models/
+        └── archive-index/
+            └── version-history-index.csv
+```
+
+The archive must exist only on the dedicated archive branch.
+
+Never commit archive snapshots to the source branch.
+
+Never create archive folders inside Fabric-connected project directories.
+
+---
+
+## 6. INDIVIDUAL FILE VERSION HISTORY
+
+Every eligible Power BI file must have an independent version history.
+
+For example:
+
+Original file:
+
+`PBI_Dev/Sales.Report/definition.pbir`
+
+Archive location:
+
+```text
+version-history/
+└── PBI_Dev_VH/
+    └── reports/
+        └── Sales/
+            └── individual-file-history/
+                └── definition.pbir/
+                    │
+                    ├── 2026-12-27_10-30-00_IST_<SHA-1>/
+                    │   └── definition.pbir
+                    │
+                    ├── 2026-12-28_14-45-00_IST_<SHA-2>/
+                    │   └── definition.pbir
+                    │
+                    └── 2026-12-29_09-15-00_IST_<SHA-3>/
+                        └── definition.pbir
+```
+
+`<SHA-1>`, `<SHA-2>`, and `<SHA-3>` represent actual Git commit identifiers generated during demonstration testing.
+
+Do not use fabricated SHA values in actual archive records.
+
+### Snapshot Requirements
+
+Each snapshot must contain:
+
+1. Actual historical file content.
+2. Original filename.
+3. Original file path recorded in the index.
+4. Original commit SHA.
+5. Original commit timestamp.
+6. Original commit author.
+7. Original commit message.
+8. Independent version number.
+
+Use the following snapshot naming format:
+
+`YYYY-MM-DD_HH-MM-SS_IST_COMMIT-SHA`
+
+Use the Asia/Kolkata timezone.
+
+Derive the snapshot timestamp deterministically from the original commit metadata.
+
+Do not use the current workflow execution timestamp as the sole snapshot identifier.
+
+Use a collision-safe commit identifier.
+
+Preserve nested relative file paths to distinguish files with identical names.
+
+---
+
+## 7. AUTOMATIC GITHUB ACTIONS WORKFLOW
+
+Create:
+
+`.github/workflows/powerbi-version-history.yml`
+
+The workflow must:
+
+1. Trigger on pushes to the configured source branch.
+2. Detect eligible added and modified Power BI files.
+3. Identify the source environment.
+4. Identify the original file path.
+5. Determine the project type.
+6. Capture the exact historical content from the relevant commit.
+7. Generate deterministic snapshot folders.
+8. Create the archive branch if necessary.
+9. Save snapshots to the archive branch.
+10. Update the correct environment-specific CSV index.
+11. Commit archive changes.
+12. Push archive changes safely.
+13. Prevent duplicate snapshots.
+14. Handle multiple changed files.
+15. Handle multiple commits in one push.
+16. Handle deleted files safely.
+17. Preserve previous versions.
+18. Prevent recursive workflow executions.
+19. Handle concurrent runs.
+20. Produce clear execution logs.
+
+### GitHub Permissions
+
+Use minimum required permissions.
+
+Prefer the built-in `GITHUB_TOKEN`.
+
+Do not require personal access tokens for the demonstration.
+
+Document repository settings that may be required for actual deployment.
+
+### Workflow Reliability
+
+Implement:
+
+- Idempotent archive processing.
+- Safe Git branch updates.
+- Duplicate detection.
+- Concurrency controls.
+- Non-fast-forward conflict handling.
+- Proper error reporting.
+- Deterministic index updates.
+
+Do not use force-push to resolve archive conflicts.
+
+---
+
+## 8. MULTIPLE COMMITS AND FILE CHANGES
+
+The workflow must support multiple commits in a single push.
+
+For each relevant commit:
+
+1. Identify eligible changed files.
+2. Read file contents from that exact commit.
+3. Generate individual snapshots.
+4. Record original commit metadata.
+5. Update independent file version histories.
+
+Do not archive only the final state of a multi-commit push.
+
+### Deleted Files
+
+When an eligible file is deleted:
+
+- Do not create an invalid content snapshot.
+- Preserve earlier versions.
+- Preserve existing index records.
+- Optionally record deletion events separately.
+
+### Renamed Files
+
+Implement a documented rename policy.
+
+Preserve original file identities.
+
+Do not silently merge unrelated histories.
+
+---
+
+## 9. INDEPENDENT VERSION NUMBERING
+
+Each file must maintain its own version sequence within its environment.
+
+Example:
+
+Development:
+
+`PBI_Dev/Sales.Report/definition.pbir`
+
+- V1
+- V2
+- V3
+
+Testing:
+
+`PBI_Test/Sales.Report/definition.pbir`
+
+- V1
+- V2
+
+Production:
+
+`PBI_Prod/Sales.Report/definition.pbir`
+
+- V1
+
+### Rules
+
+1. Start at V1.
+2. Increment only when that file receives a new archived version.
+3. Keep environment histories independent.
+4. Keep file histories independent.
+5. Do not create new versions during duplicate workflow reruns.
+6. Do not reset numbering.
+7. Do not reuse historical version numbers.
+8. Preserve index consistency.
+
+---
+
+## 10. VERSION HISTORY CSV INDEX
+
+Create a separate CSV index for each environment.
+
+Required columns:
+
+1. Environment
+2. Workspace Name
+3. Source Git Folder
+4. File Name
+5. Original File Path
+6. Project Type
+7. Version Number
+8. Archive Timestamp (IST)
+9. Original Commit SHA
+10. Commit Message
+11. Commit Author
+12. Archive Branch
+13. Snapshot Folder Path
+
+### Requirements
+
+- One record per archived file version.
+- Correct original file path.
+- Correct environment mapping.
+- Correct version number.
+- Correct commit SHA.
+- Correct commit metadata.
+- Correct snapshot location.
+- No duplicate records.
+- Proper CSV escaping.
+- Deterministic ordering.
+- No loss of previous records.
+
+Use Python's standard CSV library where appropriate.
+
+---
+
+## 11. SECURITY AND PRIVACY
+
+Use synthetic data in DEMO MODE.
+
+Never include:
+
+- Real credentials.
+- Authentication tokens.
+- Passwords.
+- API keys.
+- Private datasets.
+- Exported business data.
+- Local Power BI caches.
+- Temporary files.
+- `.pbi/localSettings.json`.
+- `.pbi/cache.abf`.
+- Secret-containing environment configuration.
+
+### Approved File Policy
+
+Use explicit allowlists.
+
+Approve files based on both:
+
+- File type.
+- Valid Power BI project location.
+
+Do not archive every JSON file automatically.
+
+Respect `.gitignore`.
+
+Apply explicit exclusions even to files already tracked by Git.
+
+### Privacy Policy
+
+Automatically archive only approved project source paths that have passed an initial classification review.
+
+Use best-effort secret scanning as an additional safeguard.
+
+If a file contains suspected secrets or private inline data:
+
+1. Skip the file.
+2. Record a safe diagnostic.
+3. Do not print sensitive content.
+4. Require manual review before allowing that file category.
+
+Never claim automated scanning guarantees complete detection of private content.
+
+In REAL PROJECT MODE, require explicit approval of eligible file categories before enabling unattended archiving.
+
+---
+
+## 12. VERSION COMPARISON
+
+Demonstrate how users can compare two historical versions.
+
+Include examples of:
+
+- V1 versus V2.
+- V2 versus V3.
+- Development versus Testing versions.
+- Testing versus Production versions.
+
+Explain how to use:
+
+- GitHub file browsing.
+- GitHub commit history.
+- Git diff.
+- Local Git tools.
+- VS Code comparison tools.
+
+Distinguish same-file historical comparison from cross-environment comparison.
+
+For binary files, document limitations.
+
+---
+
+## 13. SAFE VERSION RESTORATION
+
+Provide a documented restoration process.
+
+Users must be able to:
+
+1. Open the archive branch.
+2. Select an environment.
+3. Find a report or semantic model.
+4. Select an individual file.
+5. Identify a historical version.
+6. Retrieve the exact historical content.
+7. Restore the file to its original source location.
+
+### Safety Requirements
+
+- Never automatically restore files.
+- Never automatically overwrite current source files.
+- Never automatically deploy historical versions to Fabric.
+- Require an explicit restoration action.
+- Recommend a working branch and pull request.
+- Validate restored content before merging.
+
+---
+
+## 14. DEMONSTRATION SCENARIOS
+
+Create and test the following scenarios.
+
+### Scenario 1: Initial Commit
+
+Add a new Power BI report definition.
+
+Expected result:
+
+- V1 created.
+- Snapshot contains actual content.
+- CSV index updated.
+
+### Scenario 2: Modified Report
+
+Modify the same report definition.
+
+Expected result:
+
+- V2 created.
+- V1 preserved.
+- Correct commit metadata recorded.
+
+### Scenario 3: Modified Semantic Model
+
+Modify a semantic model definition.
+
+Expected result:
+
+- Independent semantic model history created.
+- Report history remains unchanged.
+
+### Scenario 4: Multiple Files Changed
+
+Modify multiple eligible files in one commit.
+
+Expected result:
+
+- Each file receives an independent snapshot.
+- Each file's version number increases correctly.
+
+### Scenario 5: Multiple Commits in One Push
+
+Create multiple commits before processing.
+
+Expected result:
+
+- Relevant intermediate versions are archived.
+- Original commit metadata is preserved.
+
+### Scenario 6: Workflow Rerun
+
+Process the same commit again.
+
+Expected result:
+
+- No duplicate snapshots.
+- No duplicate CSV records.
+- No unnecessary version increments.
+
+### Scenario 7: Deleted File
+
+Delete an eligible source file.
+
+Expected result:
+
+- No invalid snapshot.
+- Previous versions remain available.
+
+### Scenario 8: Environment Isolation
+
+Modify files in Development, Testing, and Production.
+
+Expected result:
+
+- Each environment receives snapshots in its own archive folder.
+- Version numbering remains independent.
+
+### Scenario 9: Sensitive File
+
+Add a synthetic file matching a prohibited cache or credential path.
+
+Expected result:
+
+- File is excluded.
+- No sensitive content appears in the archive.
+- No sensitive content appears in logs.
+
+### Scenario 10: Concurrent Processing
+
+Simulate overlapping archive operations.
+
+Expected result:
+
+- Archive remains consistent.
+- Existing snapshots are preserved.
+- Duplicate entries are prevented.
+
+---
+
+## 15. VALIDATION REQUIREMENTS
+
+Perform automated validation.
+
+Verify:
+
+1. GitHub Actions YAML syntax.
+2. Workflow trigger configuration.
+3. Environment mapping.
+4. File classification.
+5. Snapshot generation.
+6. Exact historical file content.
+7. Independent version numbering.
+8. CSV index correctness.
+9. IST timestamp conversion.
+10. Commit metadata accuracy.
+11. Duplicate prevention.
+12. Deleted-file handling.
+13. Rename handling.
+14. Multiple-commit processing.
+15. Historical snapshot preservation.
+16. Security exclusions.
+17. Archive branch isolation.
+18. Concurrency behavior.
+19. Non-fast-forward conflict handling.
+20. Safe restoration documentation.
+
+Use actual executable tests wherever possible.
+
+### Testing Integrity
+
+Do not claim GitHub Actions has executed successfully unless it has actually run in GitHub.
+
+Report test status separately:
+
+- Static validation.
+- Local unit tests.
+- Local integration tests.
+- GitHub Actions execution.
+- Archive branch publishing.
+- Microsoft Fabric integration verification.
+
+If testing is unavailable, mark it as NOT TESTED.
+
+Do not fabricate test results.
+
+---
+
+## 16. DOCUMENTATION
+
+Create complete documentation.
+
+Required file:
+
+`version-history/README.md`
+
+Also create a root README explaining how to run the demonstration.
+
+Document:
+
+1. System architecture.
+2. Demo mode.
+3. Existing project mode.
+4. Environment configuration.
+5. Source repository structure.
+6. Archive branch structure.
+7. GitHub Actions workflow.
+8. Archive-processing script.
+9. Supported Power BI file types.
+10. Security exclusions.
+11. Version numbering.
+12. CSV indexes.
+13. Finding historical versions.
+14. Comparing versions.
+15. Retrieving versions.
+16. Restoring versions safely.
+17. Running automated tests.
+18. Deploying to a real repository.
+19. Configuring GitHub permissions.
+20. Known limitations.
+
+---
+
+## 17. REUSABILITY REQUIREMENTS
+
+The system must be reusable across different projects.
+
+Do not hardcode:
+
+- GitHub repository names.
+- GitHub usernames.
+- Fabric workspace IDs.
+- Fabric tenant IDs.
+- Power BI report names.
+- Semantic model names.
+- Environment folder names.
+- Archive folder names.
+- GitHub credentials.
+
+Use configuration-driven environment mapping.
+
+The system must support:
+
+- One environment.
+- Two environments.
+- Three environments.
+- More than three environments.
+
+Allow custom source branches and archive branches.
+
+Default archive branch:
+
+`file-version-archive`
+
+Default source branch:
+
+`main`
+
+Default timezone:
+
+`Asia/Kolkata`
+
+Make these configurable.
+
+---
+
+## 18. FINAL DELIVERABLES
+
+Produce a complete, reusable demonstration implementation.
+
+Deliver:
+
+### 1. Complete Demo Project
+
+Provide the complete sample repository structure.
+
+### 2. GitHub Actions Workflow
+
+Provide the complete:
+
+`.github/workflows/powerbi-version-history.yml`
+
+### 3. Archive Processing Script
+
+Provide the complete working implementation.
+
+### 4. Configuration File
+
+Provide a reusable environment configuration.
+
+### 5. Synthetic PBIP Project Files
+
+Include representative report and semantic model definitions.
+
+### 6. Archive Branch
+
+Create a local demonstration archive branch.
+
+If connected to an explicitly authorized demonstration GitHub repository, publish the branch when permitted.
+
+Otherwise, do not claim it exists remotely.
+
+### 7. Historical Snapshots
+
+Generate actual snapshots from demonstration Git commits.
+
+### 8. CSV Indexes
+
+Generate separate environment-specific indexes containing real demonstration commit metadata.
+
+### 9. Automated Tests
+
+Provide executable tests and actual test results.
+
+### 10. Documentation
+
+Provide complete installation, configuration, operation, comparison, and restoration instructions.
+
+### 11. Implementation Summary
+
+Explain how the automation works.
+
+### 12. Deployment Guide
+
+Explain how to adapt the demonstration to any existing Power BI and Fabric GitHub project.
+
+### 13. Security Review
+
+Document file allowlists, exclusions, and remaining privacy risks.
+
+### 14. Limitations
+
+Clearly distinguish completed implementation from functionality requiring GitHub or Fabric access.
+
+---
+
+## 19. NON-NEGOTIABLE REQUIREMENTS
+
+1. Demo mode must work without real Fabric access.
+2. Use synthetic sample data.
+3. Do not request credentials for demo mode.
+4. Do not assume a real GitHub repository exists.
+5. Do not fabricate repository connections.
+6. Preserve existing projects in real-project mode.
+7. Keep archives on a separate Git branch.
+8. Never modify Fabric-connected source folders through archive automation.
+9. Maintain independent file histories.
+10. Maintain independent environment histories.
+11. Store actual historical file content.
+12. Use deterministic snapshot identifiers.
+13. Include original commit metadata.
+14. Support configurable timezones.
+15. Prevent duplicate snapshots.
+16. Never overwrite historical snapshots.
+17. Exclude sensitive files.
+18. Handle multiple files and commits.
+19. Handle deleted files safely.
+20. Handle concurrent execution.
+21. Never automatically restore source files.
+22. Provide executable tests.
+23. Provide actual test results.
+24. Do not claim untested functionality works.
+25. Make the solution reusable across projects.
+
+---
+
+## 20. FINAL EXECUTION INSTRUCTIONS
+
+**Start in DEMO MODE unless I explicitly select EXISTING PROJECT MODE.**
+
+Do not begin by requesting Microsoft Fabric access tokens, GitHub credentials, workspace IDs, or repository URLs.
+
+Use the supplied sample configuration.
+
+Proceed through these stages:
+
+**Stage 1: Design**
+
+Create the demonstration architecture and environment mapping.
+
+**Stage 2: Generate**
+
+Create the sample Power BI project files, configuration, workflow, and archive-processing scripts.
+
+**Stage 3: Implement**
+
+Initialize a local Git repository, generate demonstration commits, and execute the archive-processing logic.
+
+**Stage 4: Validate**
+
+Run automated tests covering file detection, snapshot generation, version numbering, duplicate prevention, security, and environment isolation.
+
+**Stage 5: Document**
+
+Create complete README files and deployment instructions.
+
+**Stage 6: Deliver**
+
+Provide the complete runnable project as downloadable files or a ZIP archive, together with the implementation summary and actual test results.
+
+Do not stop after providing an architecture or implementation plan.
+
+Do not ask for credentials or repository access in DEMO MODE.
+
+Do not claim successful testing without execution evidence.
+
+If a particular integration cannot be tested locally, document that limitation and continue with the executable demonstration.
+
+**EXPECTED RESULT**
+
+A professional, reusable, secure, multi-environment Power BI version-history automation system that can be demonstrated locally and adapted to an existing Power BI, Microsoft Fabric, and GitHub project without disrupting its current structure or integrations.
